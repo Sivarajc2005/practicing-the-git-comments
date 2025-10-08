@@ -1,0 +1,137 @@
+//cloning the github..
+
+git clone <repository name>
+
+// if you like to just push the code 3 step to follow 
+
+//1 . initialize the repository..
+
+ git init
+
+ //2. traget the repository 
+
+ git remote add origin <repo.URL>
+
+ //3.git add --> moving the changes to the stages area..
+
+ git add .
+
+ //4. git commit --> store the files in the stage are to the local repository
+ 
+  git commit -m "---message to commit----"
+
+//5. git push --> push the changes to the clode 
+
+git push origin main
+
+
+/// branching concerpt in git 
+
+// create the branch in git ...
+
+git branch <--new branch name --->
+
+
+// if you like to switch from one branch to the other branch you use the " checkout "
+
+git checkout <--existing branch name-->
+
+//if you like to merge the updated code from the dev branch to the main branch 
+//1 . checkout to the main branch 
+// 2. use git merge <branch name > this hrelp you to merge the code from the 
+       dev branct to the main branch 
+
+// two posibility hapen merge successful ot make the conflict 
+//resolve the conflict 
+
+git merge <--branch name-->
+
+merge branch <--source branch name--> into <--target branch-->
+
+
+//stash .. used to prevent the changes during switching the branch ..
+
+# You have uncommitted work
+git status
+# (some files modified)
+
+# Save it temporarily
+git stash
+# Working directory is now clean
+
+# Switch branch safely
+git checkout main
+
+# Do something else, then come back
+git checkout feature/login
+
+# Bring back your saved work
+git stash pop
+
+
+// Rebase  ---> Instead of merging two branches with a “merge commit,” 
+        rebase moves your branch commits to start after another branch’s
+        latest commit — as if you built your work on top of it all along.
+
+    main:    A --- B
+    feature:       \ 
+                     C --- D
+    
+    Now, someone added new commits to main:
+     
+    main:    A --- B --- E --- F
+    feature:       \ 
+                    C --- D
+    
+#Your feature branch is behind.
+
+git rebase main
+
+#If you do rebase:
+
+A --- B --- E --- F --- C' --- D'
+
+Git literally takes commits C and D, replays them on top of F, 
+and gives them new hashes (C’ and D’).
+
+# Command flow
+
+# Start in your feature branch
+git checkout feature
+
+# Rebase it on top of main
+git rebase main
+
+Git will:
+Temporarily remove your commits
+Move your branch to match main
+Replay your commits one by one
+
+
+// git cherry-pick --> Pick a specific commit from one branch and apply it to another branch.
+
+The command:
+
+First, switch to the branch you want to apply the commit to:
+
+git checkout main
+
+
+Then cherry-pick the commit:
+
+git cherry-pick <commit-hash>
+
+
+Example:
+
+git cherry-pick 1a2b3c4d
+
+
+Now main becomes:
+
+A --- B --- C --- E'
+
+
+E' has the same changes as E but a new commit ID.
+
+
